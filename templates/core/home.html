@@ -1,0 +1,27 @@
+{% extends 'base.html' %}
+{% load static %}
+{% block title %}{% if page_content and page_content.browser_title %}{{ page_content.browser_title }}{% else %}{% if site_settings %}{{ site_settings.business_name }}{% else %}Your Studio{% endif %} | Photography & Films{% endif %}{% endblock %}
+{% block meta_description %}{% if page_content and page_content.meta_description %}{{ page_content.meta_description }}{% else %}{{ block.super }}{% endif %}{% endblock %}
+{% block body_class %}home-page{% endblock %}
+{% block content %}
+<section class="portfolio-hero" data-home-slider>
+    {% if slider_items %}
+        {% for item in slider_items %}
+            <a class="portfolio-slide {% if forloop.first %}is-active{% endif %}" href="{{ item.get_absolute_url }}" data-slide>
+                {% if item.cover_image %}<img src="{{ item.cover_image.url }}" alt="{{ item.title }}" {% if not forloop.first %}loading="lazy"{% endif %}>{% endif %}
+                <span class="slide-shade"></span>
+                {% if not site_settings or site_settings.homepage_show_caption %}<span class="slide-caption"><small>{{ item.get_work_type_display }}</small><strong>{{ item.title }}</strong>{% if item.venue %}<em>{{ item.venue }}</em>{% endif %}</span>{% endif %}
+            </a>
+        {% endfor %}
+        {% if site_settings and site_settings.homepage_show_intro and page_content %}<div class="home-intro-overlay reveal"><span class="eyebrow">{% if page_content.eyebrow %}{{ page_content.eyebrow }}{% elif site_settings %}{{ site_settings.business_name }}{% else %}Your Studio{% endif %}</span><h1>{{ page_content.title|default:'Stories that stay.' }}</h1>{% if page_content.intro %}<p>{{ page_content.intro }}</p>{% endif %}{% if page_content.cta_label and page_content.cta_url %}<a href="{{ page_content.cta_url }}" class="btn home-ghost-btn">{{ page_content.cta_label }}</a>{% endif %}</div>{% endif %}
+        <div class="slider-controls" aria-label="Portfolio slider controls"><button type="button" data-slider-prev aria-label="Previous image">←</button><div class="slider-count"><span data-slider-current>01</span><i></i><span>{{ slider_items|length|stringformat:"02d" }}</span></div><button type="button" data-slider-next aria-label="Next image">→</button></div>
+    {% else %}
+        <div class="portfolio-hero-empty">{% if site_settings and site_settings.logo_inverted %}<img src="{{ site_settings.logo_inverted.url }}" alt="{{ site_settings.business_name }}">{% elif site_settings and site_settings.logo_primary %}<img src="{{ site_settings.logo_primary.url }}" alt="{{ site_settings.business_name }}">{% else %}<img src="{% static 'images/demo-studio-logo.png' %}" alt="Your Studio">{% endif %}{% if request.user.is_staff %}<a href="{% url 'management:portfolio_add' %}">Add homepage slider images in Management</a>{% endif %}</div>
+    {% endif %}
+</section>
+
+{% if not site_settings or site_settings.homepage_show_grid %}<section class="home-portfolio-grid" aria-label="Selected portfolio">
+    {% for item in portfolio_items %}<a class="home-portfolio-item reveal" href="{{ item.get_absolute_url }}">{% if item.cover_image %}<img src="{{ item.cover_image.url }}" alt="{{ item.title }}" loading="lazy">{% else %}<div class="image-placeholder"></div>{% endif %}<span class="portfolio-hover"><small>{{ item.get_work_type_display }}</small><strong>{{ item.title }}</strong>{% if item.venue %}<em>{{ item.venue }}</em>{% endif %}</span></a>{% empty %}{% if request.user.is_staff %}<div class="home-empty-note"><a href="{% url 'management:portfolio_add' %}">Add portfolio images from the Management Dashboard</a></div>{% endif %}{% endfor %}
+</section>{% endif %}
+{% include 'core/page_blocks.html' %}
+{% endblock %}

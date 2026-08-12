@@ -1,0 +1,71 @@
+{% load static %}
+<!doctype html>
+<html lang="en" data-animation="{% if site_settings %}{{ site_settings.animation_style }}{% else %}editorial{% endif %}">
+<head>
+    <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+    <title>{% block title %}{% if site_settings %}{{ site_settings.business_name }}{% else %}Your Studio{% endif %} | Photography & Films{% endblock %}</title>
+    <meta name="description" content="{% block meta_description %}{% if site_settings %}{{ site_settings.default_meta_description }}{% endif %}{% endblock %}">
+    <meta name="theme-color" content="{% if site_settings %}{{ site_settings.color_background }}{% else %}#f4efe7{% endif %}">
+    <meta property="og:type" content="website"><meta property="og:site_name" content="{% if site_settings %}{{ site_settings.business_name }}{% else %}Your Studio{% endif %}">
+    <meta property="og:title" content="{% block og_title %}{% if site_settings %}{{ site_settings.legal_name }}{% else %}Your Studio Photography & Films{% endif %}{% endblock %}">
+    <meta property="og:description" content="{% block og_description %}{% if site_settings %}{{ site_settings.default_meta_description }}{% endif %}{% endblock %}">
+    <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600&family=DM+Serif+Display&family=Inter:wght@400;500;600;700&family=Lato:wght@400;700&family=Manrope:wght@400;500;600;700&family=Playfair+Display:wght@400;500;600&display=swap" rel="stylesheet">
+    {% if site_settings and site_settings.favicon %}<link rel="icon" href="{{ site_settings.favicon.url }}">{% else %}<link rel="icon" href="{% static 'images/demo-studio-logo.png' %}">{% endif %}
+    <style>
+      :root{
+        --cream:{% if site_settings %}{{ site_settings.color_background }}{% else %}#f4efe7{% endif %};
+        --surface:{% if site_settings %}{{ site_settings.color_surface }}{% else %}#fffcf8{% endif %};
+        --ink:{% if site_settings %}{{ site_settings.color_text }}{% else %}#231c18{% endif %};
+        --muted:{% if site_settings %}{{ site_settings.color_muted }}{% else %}#75685f{% endif %};
+        --gold:{% if site_settings %}{{ site_settings.color_accent }}{% else %}#b88a44{% endif %};
+        --espresso:{% if site_settings %}{{ site_settings.color_dark }}{% else %}#171310{% endif %};
+        --header-bg:{% if site_settings %}{{ site_settings.header_background }}{% else %}#fffcf8{% endif %};
+        --header-text:{% if site_settings %}{{ site_settings.header_text_color }}{% else %}#231c18{% endif %};
+        --footer-bg:{% if site_settings %}{{ site_settings.footer_background }}{% else %}#171310{% endif %};
+        --footer-text:{% if site_settings %}{{ site_settings.footer_text_color }}{% else %}#f7f1e8{% endif %};
+        --radius:{% if site_settings %}{{ site_settings.border_radius }}{% else %}22{% endif %}px;
+        --motion:{% if site_settings %}{{ site_settings.animation_speed }}{% else %}.65{% endif %}s;
+        --page-max:{% if site_settings %}{{ site_settings.page_max_width }}{% else %}1320{% endif %}px;
+        --logo-width:{% if site_settings %}{{ site_settings.header_logo_width }}{% else %}210{% endif %}px;
+        --hero-vh:{% if site_settings %}{{ site_settings.homepage_slider_height }}{% else %}94{% endif %}vh;
+        --hero-overlay:{% if site_settings %}{{ site_settings.homepage_overlay_opacity }}{% else %}.24{% endif %};
+        --home-cols:{% if site_settings %}{{ site_settings.homepage_grid_columns }}{% else %}3{% endif %};
+        --home-gap:{% if site_settings %}{{ site_settings.homepage_grid_gap }}{% else %}2{% endif %}px;
+        --heading-font:"{% if site_settings %}{{ site_settings.heading_font }}{% else %}Cormorant Garamond{% endif %}",Georgia,serif;
+        --body-font:"{% if site_settings %}{{ site_settings.body_font }}{% else %}Manrope{% endif %}",Arial,sans-serif;
+      }
+      {% if site_settings and site_settings.body_background_image %}body{background-image:linear-gradient(rgba(255,255,255,.90),rgba(255,255,255,.90)),url('{{ site_settings.body_background_image.url }}');background-position:{{ site_settings.body_background_position }};background-size:cover;background-attachment:fixed}{% endif %}
+    </style>
+    <link rel="stylesheet" href="{% static 'css/site.css' %}">{% block extra_head %}{% endblock %}
+</head>
+<body class="{% block body_class %}{% endblock %} {% if site_settings and not site_settings.animation_enabled %}motion-off{% endif %}">
+<header class="nav header-{% if site_settings %}{{ site_settings.header_style }}{% else %}glass{% endif %}"><div class="container nav-inner">
+    <a class="brand" href="{% url 'core:home' %}" aria-label="{% if site_settings %}{{ site_settings.business_name }}{% else %}Your Studio{% endif %} home">
+        {% if site_settings and site_settings.logo_primary %}<img src="{{ site_settings.logo_primary.url }}" alt="{{ site_settings.legal_name }}">{% else %}<img src="{% static 'images/demo-studio-logo.png' %}" alt="Your Studio Photography & Films">{% endif %}
+    </a>
+    <button class="menu-btn" data-menu aria-expanded="false" aria-label="Open navigation">☰</button>
+    <nav class="nav-links" data-nav-links aria-label="Primary">
+        {% if header_links %}{% for link in header_links %}<a href="{{ link.url }}" {% if link.open_new_tab %}target="_blank" rel="noopener"{% endif %}>{{ link.label }}</a>{% endfor %}{% else %}
+        <a href="{% url 'portfolio:list' %}">Photography</a><a href="{% url 'portfolio:films' %}">Films</a><a href="{% url 'packages:list' %}">Collections</a><a href="{% url 'core:about' %}">About</a><a href="{% url 'core:contact' %}">Contact</a>{% endif %}
+        {% if request.user.is_staff %}<a class="client-link" href="{% url 'management:dashboard' %}">Management</a>{% elif request.user.is_authenticated %}<a class="client-link" href="{% url 'accounts:dashboard' %}">My Booking</a>{% endif %}
+        <a class="nav-cta" href="{% if site_settings %}{{ site_settings.nav_cta_url }}{% else %}/packages/{% endif %}">{% if site_settings %}{{ site_settings.nav_cta_label }}{% else %}Check Availability{% endif %}</a>
+    </nav>
+</div></header>
+{% if messages %}<div class="messages">{% for message in messages %}<div class="message {{ message.tags }}">{{ message }}</div>{% endfor %}</div>{% endif %}
+<main>{% block content %}{% endblock %}</main>
+<footer class="site-footer"><div class="container">
+  <div class="footer-topline"><span>{% if site_settings %}{{ site_settings.footer_heading }}{% else %}Your Studio{% endif %}</span><i></i><span>Photography & Films</span></div>
+  <div class="footer-grid"><div class="footer-brand">
+    {% if site_settings and site_settings.logo_inverted %}<img src="{{ site_settings.logo_inverted.url }}" alt="{{ site_settings.business_name }}">{% elif site_settings and site_settings.logo_primary %}<img src="{{ site_settings.logo_primary.url }}" alt="{{ site_settings.business_name }}">{% else %}<img src="{% static 'images/demo-studio-logo.png' %}" alt="Your Studio">{% endif %}
+    <p>{% if site_settings %}{{ site_settings.footer_description|default:site_settings.tagline }}{% endif %}</p>
+    {% if site_settings and site_settings.business_address %}<address>{{ site_settings.business_address|linebreaksbr }}</address>{% endif %}
+  </div>
+  <div class="footer-col"><b>Explore</b>{% if footer_links %}{% for link in footer_links %}<a href="{{ link.url }}" {% if link.open_new_tab %}target="_blank" rel="noopener"{% endif %}>{{ link.label }}</a>{% endfor %}{% else %}<a href="{% url 'portfolio:list' %}">Photography</a><a href="{% url 'portfolio:films' %}">Films</a><a href="{% url 'packages:list' %}">Collections</a><a href="{% url 'core:faq' %}">FAQ</a>{% endif %}</div>
+  <div class="footer-col"><b>Connect</b>{% if site_settings %}<a href="tel:{{ site_settings.phone }}">{{ site_settings.phone }}</a><a href="mailto:{{ site_settings.email }}">{{ site_settings.email }}</a><a href="https://wa.me/{{ site_settings.whatsapp }}" target="_blank" rel="noopener">WhatsApp</a>{% endif %}{% for social in social_links %}<a href="{{ social.url }}" target="_blank" rel="noopener">{{ social.name }}</a>{% endfor %}</div>
+  </div>
+  <div class="copyright"><span>© {% now "Y" %} {% if site_settings and site_settings.footer_copyright_text %}{{ site_settings.footer_copyright_text }}{% elif site_settings %}{{ site_settings.legal_name }}{% else %}Your Studio Photography & Films{% endif %}. All Rights Reserved.</span><span><a href="{% url 'core:privacy' %}">Privacy</a> · <a href="{% url 'core:terms' %}">Terms</a></span></div>
+</div></footer>
+{% if site_settings and site_settings.enable_whatsapp_enquiry %}<a class="floating-whatsapp" href="https://wa.me/{{ site_settings.whatsapp }}" target="_blank" rel="noopener" aria-label="Chat with Your Studio on WhatsApp"><span>WhatsApp</span><b>↗</b></a>{% endif %}
+<script>window.STUDIO_SETTINGS={sliderSeconds:{% if site_settings %}{{ site_settings.homepage_slider_seconds }}{% else %}6{% endif %},animationEnabled:{% if site_settings and not site_settings.animation_enabled %}false{% else %}true{% endif %}};</script>
+<script src="{% static 'js/site.js' %}" defer></script>{% block extra_js %}{% endblock %}</body></html>

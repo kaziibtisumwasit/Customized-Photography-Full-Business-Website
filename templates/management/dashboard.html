@@ -1,0 +1,16 @@
+{% extends 'management/base.html' %}{% load humanize %}
+{% block title %}Dashboard{% endblock %}{% block page_name %}Business Dashboard{% endblock %}
+{% block content %}
+<div class="m-heading"><div><p class="m-eyebrow">{{ today|date:"l, d F Y" }}</p><h1>Business at a glance.</h1></div><div class="m-actions"><a class="m-btn" href="{% url 'management:bookings' %}">Manage Bookings</a><a class="m-btn ghost" href="{% url 'management:inquiries' %}">View Inquiries</a></div></div>
+<div class="metric-grid">
+    <article class="metric"><span>Pending payments</span><strong>{{ pending_payments }}</strong><small>Need verification</small></article>
+    <article class="metric"><span>Open inquiries</span><strong>{{ pending_inquiries }}</strong><small>Need follow-up</small></article>
+    <article class="metric"><span>Verified this month</span><strong>৳{{ month_revenue|floatformat:0|intcomma }}</strong><small>Recorded payments</small></article>
+    <article class="metric"><span>Outstanding</span><strong>৳{{ outstanding|floatformat:0|intcomma }}</strong><small>Confirmed/review bookings</small></article>
+</div>
+<div class="m-grid-2">
+    <section class="m-panel"><div class="m-panel-head"><h2>Upcoming Events</h2><a href="{% url 'management:calendar' %}">Calendar</a></div>{% for b in upcoming %}<a class="event-row" href="{% url 'management:booking_detail' b.pk %}"><time><b>{{ b.event_date|date:"d" }}</b><span>{{ b.event_date|date:"M" }}</span></time><div><strong>{{ b.event_type }}</strong><span>{{ b.client.full_name }} · {{ b.venue }}</span></div><em>{{ b.start_time|time:"g:i A" }}</em></a>{% empty %}<p class="m-empty">No upcoming confirmed events.</p>{% endfor %}</section>
+    <section class="m-panel"><div class="m-panel-head"><h2>Recent Bookings</h2><a href="{% url 'management:bookings' %}">View all</a></div>{% for b in recent_bookings %}<a class="booking-mini" href="{% url 'management:booking_detail' b.pk %}"><div><strong>{{ b.booking_no }}</strong><span>{{ b.client.full_name }} · {{ b.package_name_snapshot }}</span></div><span class="m-badge {{ b.status|lower }}">{{ b.get_status_display }}</span></a>{% empty %}<p class="m-empty">No bookings yet.</p>{% endfor %}</section>
+</div>
+<section class="m-panel"><div class="m-panel-head"><h2>Recent Inquiries</h2><a href="{% url 'management:inquiries' %}">All inquiries</a></div>{% for q in recent_inquiries %}<a class="booking-mini" href="{% url 'management:inquiry_detail' q.pk %}"><div><strong>{{ q.name }}</strong><span>{{ q.event_type|default:"General inquiry" }} · {{ q.phone|default:q.email }}</span></div>{% if q.handled %}<span class="m-badge completed">Handled</span>{% else %}<span class="m-badge payment_review">Open</span>{% endif %}</a>{% empty %}<p class="m-empty">No inquiries yet.</p>{% endfor %}</section>
+{% endblock %}

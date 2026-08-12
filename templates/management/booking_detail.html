@@ -1,0 +1,35 @@
+{% extends 'management/base.html' %}{% load humanize %}
+{% block title %}{{ booking.booking_no }}{% endblock %}{% block page_name %}Booking{% endblock %}
+{% block content %}
+<div class="m-heading"><div><p class="m-eyebrow">{{ booking.get_status_display }}</p><h1>{{ booking.booking_no }}</h1><p>{{ booking.client.full_name }} · {{ booking.package_name_snapshot }}</p></div><div class="m-actions"><a class="m-btn ghost" href="{% url 'management:booking_edit' booking.pk %}">Edit Booking</a><a class="m-btn" href="{% url 'management:generate_invoice' booking.pk %}">Generate / Refresh Invoice</a><a class="m-btn dark" href="{% url 'management:generate_contract' booking.pk %}">Generate Contract</a></div></div>
+<div class="detail-cards">
+<section class="m-panel"><div class="m-panel-head"><h2>Client</h2><a href="{% url 'management:client_edit' booking.client.pk %}">Edit</a></div><dl class="m-dl"><dt>Name</dt><dd>{{ booking.client.full_name }}</dd><dt>Phone</dt><dd>{{ booking.client.phone }}</dd><dt>Email</dt><dd>{{ booking.client.email }}</dd><dt>Address</dt><dd>{{ booking.client.address|default:"—" }}</dd></dl></section>
+<section class="m-panel"><h2>Primary Event</h2><dl class="m-dl"><dt>Event</dt><dd>{{ booking.event_type }}</dd><dt>Date</dt><dd>{{ booking.event_date|date:"d F Y" }}</dd><dt>Time</dt><dd>{{ booking.start_time|time:"g:i A" }}–{{ booking.end_time|time:"g:i A" }}</dd><dt>Venue</dt><dd>{{ booking.venue }}</dd></dl></section>
+<section class="m-panel"><h2>Package & Delivery</h2><dl class="m-dl"><dt>Package</dt><dd>{{ booking.package_name_snapshot }}</dd><dt>Crew requirement</dt><dd>{{ booking.crew_summary }}</dd><dt>Album</dt><dd>{{ booking.album_summary }}</dd><dt>Printed</dt><dd>{{ booking.printed_photo_summary }}</dd><dt>Delivery</dt><dd>{{ booking.get_delivery_method_display }}{% if booking.delivery_note %} · {{ booking.delivery_note }}{% endif %}</dd></dl></section>
+<section class="m-panel"><h2>Financial</h2><dl class="m-dl"><dt>Package</dt><dd>৳{{ booking.package_price_snapshot|floatformat:0|intcomma }}</dd><dt>Add-ons</dt><dd>৳{{ booking.addons_total|floatformat:0|intcomma }}</dd><dt>Travel / other</dt><dd>৳{{ booking.travel_other_charges|floatformat:0|intcomma }}</dd><dt>Discount</dt><dd>৳{{ booking.discount_amount|floatformat:0|intcomma }}</dd><dt>Total</dt><dd><strong>৳{{ booking.total_amount|floatformat:0|intcomma }}</strong></dd><dt>Verified paid</dt><dd>৳{{ booking.verified_paid|floatformat:0|intcomma }}</dd><dt>Due</dt><dd><strong>৳{{ booking.current_due|floatformat:0|intcomma }}</strong></dd></dl></section>
+</div>
+
+<div class="m-grid-2">
+<section class="m-panel"><div class="m-panel-head"><h2>Event Functions</h2><a href="{% url 'management:booking_event_add' booking.pk %}">+ Add event</a></div>
+{% for e in booking.events.all %}<div class="resource-row"><div><strong>{{ e.event_type }}</strong><span>{{ e.event_date|date:"d M Y" }} · {{ e.start_time|time:"g:i A" }}–{{ e.end_time|time:"g:i A" }} · {{ e.venue }}</span></div><div class="inline-actions"><a href="{% url 'management:booking_event_edit' e.pk %}">Edit</a>{% if booking.events.all|length > 1 %}<form method="post" action="{% url 'management:booking_event_delete' e.pk %}">{% csrf_token %}<button class="text-danger" type="submit">Remove</button></form>{% endif %}</div></div>{% endfor %}
+</section>
+<section class="m-panel"><h2>Crew Assignment</h2>
+<form class="inline-form" method="post" action="{% url 'management:assign_crew' booking.pk %}">{% csrf_token %}{{ crew_form.crew_member }}<button class="m-btn small" type="submit">Assign Crew</button></form>
+{% for a in booking.crew_assignments.all %}<div class="resource-row"><div><strong>{{ a.crew_member.name }}</strong><span>{{ a.crew_member.get_role_display }}{% if a.crew_member.seniority %} · {{ a.crew_member.seniority }}{% endif %}</span></div><form method="post" action="{% url 'management:unassign_crew' a.pk %}">{% csrf_token %}<button class="text-danger" type="submit">Remove</button></form></div>{% empty %}<p class="m-empty">No individual crew assigned yet. Capacity reservation still uses the booking's crew requirement.</p>{% endfor %}
+</section>
+</div>
+
+<div class="m-grid-2">
+<section class="m-panel"><h2>Booking Add-ons</h2>
+<form class="inline-form" method="post" action="{% url 'management:booking_addon_add' booking.pk %}">{% csrf_token %}{{ addon_form.addon }}{{ addon_form.quantity }}{{ addon_form.unit_price }}<button class="m-btn small" type="submit">Add</button></form>
+{% for x in booking.selected_addons.all %}<div class="resource-row"><div><strong>{{ x.addon.name }}</strong><span>{{ x.quantity }} × ৳{{ x.unit_price|floatformat:0|intcomma }} = ৳{{ x.line_total|floatformat:0|intcomma }}</span></div><form method="post" action="{% url 'management:booking_addon_delete' x.pk %}">{% csrf_token %}<button class="text-danger" type="submit">Remove</button></form></div>{% empty %}<p class="m-empty">No add-ons selected.</p>{% endfor %}
+</section>
+<section class="m-panel"><h2>Internal Notes</h2><div class="terms-preview">{{ booking.message|default:"No notes for this booking."|linebreaks }}</div></section>
+</div>
+
+<div class="m-grid-2">
+<section class="m-panel"><div class="m-panel-head"><h2>Payments</h2><a href="{% url 'management:payments' %}">All payments</a></div>{% for p in booking.payments.all %}<a class="booking-mini" href="{% url 'management:payment_detail' p.pk %}"><div><strong>৳{{ p.amount|floatformat:0|intcomma }}</strong><span>{{ p.method_display }} · {{ p.transaction_id }}</span></div><span class="m-badge {{ p.status|lower }}">{{ p.get_status_display }}</span></a>{% empty %}<p class="m-empty">No payments submitted.</p>{% endfor %}</section>
+<section class="m-panel"><h2>Documents</h2>{% for i in booking.invoices.all %}<a class="document-row" href="{% url 'management:invoice_detail' i.pk %}"><strong>Invoice {{ i.invoice_no }}</strong><span>{{ i.get_status_display }}</span></a>{% empty %}<p class="m-empty">No invoice yet.</p>{% endfor %}{% for c in booking.contracts.all %}<a class="document-row" href="{% url 'management:contract_detail' c.pk %}"><strong>Contract {{ c.contract_no }}</strong><span>{{ c.get_status_display }}</span></a>{% empty %}<p class="m-empty">No contract yet.</p>{% endfor %}</section>
+</div>
+<div class="m-actions bottom"><form method="post" action="{% url 'management:booking_confirm' booking.pk %}">{% csrf_token %}<button class="m-btn" type="submit">Confirm Booking</button></form><form method="post" action="{% url 'management:booking_complete' booking.pk %}">{% csrf_token %}<button class="m-btn ghost" type="submit">Mark Completed</button></form></div>
+{% endblock %}

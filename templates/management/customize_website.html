@@ -1,0 +1,183 @@
+{% extends 'management/base.html' %}
+{% block title %}Customize Website{% endblock %}
+{% block page_name %}Customize Website{% endblock %}
+{% block content %}
+<section class="m-heading customizer-heading">
+    <div>
+        <span class="m-eyebrow">NO-CODE WEBSITE CONTROL CENTER</span>
+        <h1>Customize Website</h1>
+        <p>This is a white-label control center. Replace the demo brand without editing templates or Python: business identity, logos, colours, typography, header, footer, homepage, animations, contact details, booking behaviour, WhatsApp, document identity and global feature switches.</p>
+    </div>
+    <div class="m-actions">
+        <a class="m-btn ghost" href="{% url 'core:home' %}" target="_blank" rel="noopener">Open Live Website ↗</a>
+        <button class="m-btn" type="submit" form="website-customizer">Save Website</button>
+    </div>
+</section>
+
+<div class="customizer-jumpbar">
+    <a href="#brand">Brand</a><a href="#theme">Theme</a><a href="#header">Header</a><a href="#home">Homepage</a><a href="#motion">Animations</a><a href="#footer">Footer</a><a href="#contact">Contact & WhatsApp</a><a href="#booking">Booking</a><a href="#documents">Invoices & Contract</a><a href="#content">Content</a>
+</div>
+
+<form id="website-customizer" method="post" enctype="multipart/form-data" class="customizer-form">
+    {% csrf_token %}
+    {{ form.non_field_errors }}
+
+    <section class="customizer-section" id="brand">
+        <div class="customizer-section-head"><span>01</span><div><h2>Brand & Identity</h2><p>Business name, logo files and the identity shown across the website and business documents.</p></div></div>
+        <div class="customizer-grid">
+            {% include 'management/_customizer_field.html' with field=form.business_name %}
+            {% include 'management/_customizer_field.html' with field=form.legal_name %}
+            {% include 'management/_customizer_field.html' with field=form.tagline %}
+            {% include 'management/_customizer_field.html' with field=form.logo_primary %}
+            {% include 'management/_customizer_field.html' with field=form.logo_inverted %}
+            {% include 'management/_customizer_field.html' with field=form.favicon %}
+            {% include 'management/_customizer_field.html' with field=form.default_meta_description %}
+        </div>
+    </section>
+
+    <section class="customizer-section" id="theme">
+        <div class="customizer-section-head"><span>02</span><div><h2>Theme, Colours & Typography</h2><p>Change the body background, surface colours, text, accent, page width, curves and font system.</p></div></div>
+        <div class="customizer-grid color-grid">
+            {% include 'management/_customizer_field.html' with field=form.color_background %}
+            {% include 'management/_customizer_field.html' with field=form.color_surface %}
+            {% include 'management/_customizer_field.html' with field=form.color_text %}
+            {% include 'management/_customizer_field.html' with field=form.color_muted %}
+            {% include 'management/_customizer_field.html' with field=form.color_accent %}
+            {% include 'management/_customizer_field.html' with field=form.color_dark %}
+            {% include 'management/_customizer_field.html' with field=form.body_background_image %}
+            {% include 'management/_customizer_field.html' with field=form.body_background_position %}
+            {% include 'management/_customizer_field.html' with field=form.heading_font %}
+            {% include 'management/_customizer_field.html' with field=form.body_font %}
+            {% include 'management/_customizer_field.html' with field=form.page_max_width %}
+            {% include 'management/_customizer_field.html' with field=form.border_radius %}
+        </div>
+    </section>
+
+    <section class="customizer-section" id="header">
+        <div class="customizer-section-head"><span>03</span><div><h2>Header & Navigation</h2><p>Header treatment, logo size and primary call-to-action. Menu items are managed separately so links can be added, removed and reordered without code.</p></div></div>
+        <div class="customizer-grid">
+            {% include 'management/_customizer_field.html' with field=form.header_style %}
+            {% include 'management/_customizer_field.html' with field=form.header_background %}
+            {% include 'management/_customizer_field.html' with field=form.header_text_color %}
+            {% include 'management/_customizer_field.html' with field=form.header_logo_width %}
+            {% include 'management/_customizer_field.html' with field=form.nav_cta_label %}
+            {% include 'management/_customizer_field.html' with field=form.nav_cta_url %}
+        </div>
+        <div class="customizer-link-row"><a class="m-btn ghost" href="{% url 'management:navigation_links' %}">Manage Header / Footer Navigation ({{ navigation_count }})</a></div>
+    </section>
+
+    <section class="customizer-section" id="home">
+        <div class="customizer-section-head"><span>04</span><div><h2>Homepage Experience</h2><p>Image-led cinematic home inspired by high-end editorial wedding studios: full-screen portfolio slider, minimal typography and a controlled image grid.</p></div></div>
+        <div class="customizer-grid">
+            {% include 'management/_customizer_field.html' with field=form.homepage_slider_seconds %}
+            {% include 'management/_customizer_field.html' with field=form.homepage_slider_height %}
+            {% include 'management/_customizer_field.html' with field=form.homepage_overlay_opacity %}
+            {% include 'management/_customizer_field.html' with field=form.homepage_show_caption %}
+            {% include 'management/_customizer_field.html' with field=form.homepage_show_grid %}
+            {% include 'management/_customizer_field.html' with field=form.homepage_grid_columns %}
+            {% include 'management/_customizer_field.html' with field=form.homepage_grid_gap %}
+            {% include 'management/_customizer_field.html' with field=form.homepage_show_intro %}
+        </div>
+        <div class="customizer-link-row"><a class="m-btn ghost" href="{% url 'management:portfolio' %}">Manage Homepage Slider & Portfolio ({{ portfolio_count }})</a><a class="m-btn ghost" href="{% url 'management:site_pages' %}">Edit Home Page Text / Blocks</a></div>
+    </section>
+
+    <section class="customizer-section" id="motion">
+        <div class="customizer-section-head"><span>05</span><div><h2>Classy Animations</h2><p>Editorial reveal, cinematic image movement, hover depth and transitions remain accessibility-aware and automatically respect reduced-motion preferences.</p></div></div>
+        <div class="customizer-grid">
+            {% include 'management/_customizer_field.html' with field=form.animation_enabled %}
+            {% include 'management/_customizer_field.html' with field=form.animation_style %}
+            {% include 'management/_customizer_field.html' with field=form.animation_speed %}
+        </div>
+    </section>
+
+    <section class="customizer-section" id="footer">
+        <div class="customizer-section-head"><span>06</span><div><h2>Footer</h2><p>Footer identity, description, colours and copyright. Social and contact links can be created or removed separately.</p></div></div>
+        <div class="customizer-grid">
+            {% include 'management/_customizer_field.html' with field=form.footer_background %}
+            {% include 'management/_customizer_field.html' with field=form.footer_text_color %}
+            {% include 'management/_customizer_field.html' with field=form.footer_heading %}
+            {% include 'management/_customizer_field.html' with field=form.footer_description %}
+            {% include 'management/_customizer_field.html' with field=form.footer_text %}
+            {% include 'management/_customizer_field.html' with field=form.footer_copyright_text %}
+        </div>
+        <div class="customizer-link-row"><a class="m-btn ghost" href="{% url 'management:social_links' %}">Manage Social Links ({{ social_count }})</a></div>
+    </section>
+
+    <section class="customizer-section" id="contact">
+        <div class="customizer-section-head"><span>07</span><div><h2>Contact, Social & WhatsApp</h2><p>Public contact details and direct WhatsApp booking. No PIN, OTP or private banking credentials are ever requested by the website.</p></div></div>
+        <div class="customizer-grid">
+            {% include 'management/_customizer_field.html' with field=form.phone %}
+            {% include 'management/_customizer_field.html' with field=form.whatsapp %}
+            {% include 'management/_customizer_field.html' with field=form.email %}
+            {% include 'management/_customizer_field.html' with field=form.admin_notification_email %}
+            {% include 'management/_customizer_field.html' with field=form.business_address %}
+            {% include 'management/_customizer_field.html' with field=form.contact_heading %}
+            {% include 'management/_customizer_field.html' with field=form.facebook_url %}
+            {% include 'management/_customizer_field.html' with field=form.instagram_url %}
+            {% include 'management/_customizer_field.html' with field=form.youtube_url %}
+            {% include 'management/_customizer_field.html' with field=form.enable_whatsapp_enquiry %}
+            {% include 'management/_customizer_field.html' with field=form.enable_whatsapp_booking %}
+            {% include 'management/_customizer_field.html' with field=form.whatsapp_booking_message %}
+            {% include 'management/_customizer_field.html' with field=form.enable_contact_form %}
+        </div>
+    </section>
+
+    <section class="customizer-section" id="booking">
+        <div class="customizer-section-head"><span>08</span><div><h2>Booking & Business Rules</h2><p>Control package pricing visibility, website booking, payment collection, temporary holds, advance percentage and crew capacity.</p></div></div>
+        <div class="customizer-grid">
+            {% include 'management/_customizer_field.html' with field=form.show_package_prices %}
+            {% include 'management/_customizer_field.html' with field=form.enable_online_booking %}
+            {% include 'management/_customizer_field.html' with field=form.enable_payment_collection %}
+            {% include 'management/_customizer_field.html' with field=form.booking_hold_minutes %}
+            {% include 'management/_customizer_field.html' with field=form.booking_advance_percent %}
+            {% include 'management/_customizer_field.html' with field=form.capacity_mode %}
+            {% include 'management/_customizer_field.html' with field=form.photographer_capacity %}
+            {% include 'management/_customizer_field.html' with field=form.cinematographer_capacity %}
+            {% include 'management/_customizer_field.html' with field=form.default_delivery_days %}
+        </div>
+        <h3 class="customizer-subtitle">Bank / bKash Transfer Fallback Details</h3>
+        <div class="customizer-grid">
+            {% include 'management/_customizer_field.html' with field=form.bank_name %}
+            {% include 'management/_customizer_field.html' with field=form.bank_account_name %}
+            {% include 'management/_customizer_field.html' with field=form.bank_account_number %}
+            {% include 'management/_customizer_field.html' with field=form.bank_branch %}
+            {% include 'management/_customizer_field.html' with field=form.bank_routing_number %}
+            {% include 'management/_customizer_field.html' with field=form.bkash_to_bank_note %}
+        </div>
+        <div class="customizer-link-row"><a class="m-btn ghost" href="{% url 'management:packages' %}">Manage Packages ({{ packages_count }})</a><a class="m-btn ghost" href="{% url 'management:payment_methods' %}">Manage Payment Methods ({{ payment_methods_count }})</a><a class="m-btn ghost" href="{% url 'management:resources' %}">Crew Availability & Capacity</a></div>
+    </section>
+
+    <section class="customizer-section" id="documents">
+        <div class="customizer-section-head"><span>09</span><div><h2>Invoice & Contract Identity</h2><p>Document titles, invoice numbering, slot boundaries, delivery defaults, footer notes and invoice terms remain editable while finalized historical snapshots stay locked.</p></div></div>
+        <div class="customizer-grid">
+            {% include 'management/_customizer_field.html' with field=form.booking_prefix %}
+            {% include 'management/_customizer_field.html' with field=form.invoice_title %}
+            {% include 'management/_customizer_field.html' with field=form.invoice_prefix %}
+            {% include 'management/_customizer_field.html' with field=form.invoice_footer_note %}
+            {% include 'management/_customizer_field.html' with field=form.contract_title %}
+            {% include 'management/_customizer_field.html' with field=form.contract_suffix %}
+            {% include 'management/_customizer_field.html' with field=form.morning_slot_end %}
+            {% include 'management/_customizer_field.html' with field=form.day_slot_end %}
+            {% include 'management/_customizer_field.html' with field=form.contract_archive_days %}
+            {% include 'management/_customizer_field.html' with field=form.invoice_terms %}
+        </div>
+        <div class="customizer-link-row"><a class="m-btn ghost" href="{% url 'management:invoices' %}">Invoices</a><a class="m-btn ghost" href="{% url 'management:contracts' %}">Contracts</a><a class="m-btn ghost" href="{% url 'management:contract_template' %}">Edit Versioned Contract Template</a></div>
+    </section>
+
+    <section class="customizer-section" id="content">
+        <div class="customizer-section-head"><span>10</span><div><h2>Everyday Website Content</h2><p>Create and edit page heroes, body text, images, reusable content blocks, packages, portfolio stories, services, testimonials, FAQs, navigation and social links from the business dashboard.</p></div></div>
+        <div class="customizer-module-grid">
+            <a href="{% url 'management:site_pages' %}"><b>Website Pages</b><span>{{ pages_count }} page records</span></a>
+            <a href="{% url 'management:page_blocks' %}"><b>Page Components</b><span>{{ blocks_count }} reusable blocks</span></a>
+            <a href="{% url 'management:portfolio' %}"><b>Images & Portfolio</b><span>Upload / remove galleries and slider work</span></a>
+            <a href="{% url 'management:packages' %}"><b>Packages</b><span>Price, crew, album, print and delivery</span></a>
+            <a href="{% url 'management:services' %}"><b>Services</b><span>Service pages and hero images</span></a>
+            <a href="{% url 'management:testimonials' %}"><b>Testimonials</b><span>Client words and photographs</span></a>
+            <a href="{% url 'management:faqs' %}"><b>FAQ</b><span>Questions and answers</span></a>
+            <a href="{% url 'management:navigation_links' %}"><b>Navigation</b><span>Add, remove and reorder links</span></a>
+        </div>
+    </section>
+
+    <div class="customizer-savebar"><span>Changes are database-driven and do not require code edits.</span><button class="m-btn" type="submit">Save All Website Settings</button></div>
+</form>
+{% endblock %}

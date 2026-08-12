@@ -1,0 +1,33 @@
+# Launch Checklist
+
+- [ ] Generate and commit all app migrations
+- [ ] Run `python manage.py migrate`
+- [ ] Run `python manage.py test`
+- [ ] Run `python manage.py check --deploy`
+- [ ] Set `DEBUG=False`
+- [ ] Use a strong secret key
+- [ ] Configure PostgreSQL
+- [ ] Configure HTTPS / trusted origins / hosts
+- [ ] Configure persistent private media storage
+- [ ] Configure transactional email
+- [ ] Set real crew capacity
+- [ ] Add real staff availability
+- [ ] Verify every package price/inclusion
+- [ ] Verify invoice slot boundaries
+- [ ] Review invoice Terms & Conditions
+- [ ] Obtain professional legal review of the contract
+- [ ] Confirm bank-transfer information
+- [ ] Verify bKash-to-bank instructions
+- [ ] Add real portfolio images and film URLs
+- [ ] Create management staff accounts
+- [ ] Restrict technical Django admin to superusers/developers
+- [ ] Test morning/day/evening invoice serials
+- [ ] Test duplicate same-slot invoice numbering
+- [ ] Test invoice → contract data synchronization
+- [ ] Test booking hold expiry
+- [ ] Test overlapping multi-event availability
+- [ ] Test payment approval/rejection
+- [ ] Test finalized invoice locking
+- [ ] Test contract versioning/signatures
+- [ ] Configure database and document backups
+- [ ] Configure monitoring/error reporting

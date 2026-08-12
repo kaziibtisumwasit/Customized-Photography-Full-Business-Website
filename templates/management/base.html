@@ -1,0 +1,69 @@
+{% load static humanize %}
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <meta name="robots" content="noindex,nofollow">
+    <title>{% block title %}Management{% endblock %} | {{ site_settings.business_name|default:'Your Studio' }}</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="{% static 'css/management.css' %}">
+</head>
+<body>
+<div class="m-shell">
+    <aside class="m-sidebar" data-sidebar>
+        <a class="m-logo" href="{% url 'management:dashboard' %}">{% if site_settings and site_settings.logo_primary %}<img src="{{ site_settings.logo_primary.url }}" alt="{{ site_settings.business_name }}">{% else %}<img src="{% static 'images/demo-studio-logo.png' %}" alt="Your Studio">{% endif %}<span>Business Management</span></a>
+        <nav class="m-nav">
+            <small class="m-nav-label">OPERATIONS</small>
+            <a href="{% url 'management:dashboard' %}">Overview</a>
+            <a href="{% url 'management:bookings' %}">Bookings</a>
+            <a href="{% url 'management:calendar' %}">Event Calendar</a>
+            <a href="{% url 'management:resources' %}">Availability & Resources</a>
+            <a href="{% url 'management:inquiries' %}">Inquiries</a>
+            <a href="{% url 'management:clients' %}">Clients</a>
+            <a href="{% url 'management:crew' %}">Crew</a>
+
+            <small class="m-nav-label">FINANCE & DOCUMENTS</small>
+            <a href="{% url 'management:payments' %}">Payments</a>
+            <a href="{% url 'management:payment_methods' %}">Payment Methods</a>
+            <a href="{% url 'management:invoices' %}">Invoices</a>
+            <a href="{% url 'management:contracts' %}">Contracts</a>
+            <a href="{% url 'management:contract_template' %}">Contract Template</a>
+
+            <small class="m-nav-label">SERVICES & WEBSITE</small>
+            <a class="m-customize-link" href="{% url 'management:customize_website' %}">✦ Customize Website</a>
+            <a href="{% url 'management:packages' %}">Packages</a>
+            <a href="{% url 'management:categories' %}">Package Categories</a>
+            <a href="{% url 'management:addons' %}">Add-ons</a>
+            <a href="{% url 'management:portfolio' %}">Portfolio</a>
+            <a href="{% url 'management:stories' %}">Stories</a>
+            <a href="{% url 'management:site_pages' %}">Website Pages</a>
+            <a href="{% url 'management:page_blocks' %}">Page Components</a>
+            <a href="{% url 'management:navigation_links' %}">Navigation</a>
+            <a href="{% url 'management:social_links' %}">Social & Contact Links</a>
+            <a href="{% url 'management:services' %}">Services</a>
+            <a href="{% url 'management:testimonials' %}">Testimonials</a>
+            <a href="{% url 'management:faqs' %}">FAQ</a>
+            <a href="{% url 'management:settings' %}">Business Settings</a>
+        </nav>
+        <div class="m-sidebar-foot">
+            <a href="{% url 'core:home' %}" target="_blank" rel="noopener">View Website ↗</a>
+            <a href="/secure-admin/">Technical Admin</a>
+        </div>
+    </aside>
+    <section class="m-main">
+        <header class="m-topbar">
+            <button class="m-menu" type="button" data-sidebar-toggle aria-label="Toggle management menu">☰</button>
+            <div><small>{% if site_settings %}{{ site_settings.business_name|upper }}{% else %}YOUR STUDIO{% endif %}</small><strong>{% block page_name %}Management{% endblock %}</strong></div>
+            <div class="m-user"><span>{{ request.user.get_full_name|default:request.user.email }}</span><a href="{% url 'accounts:logout' %}">Logout</a></div>
+        </header>
+        {% if messages %}<div class="m-messages">{% for message in messages %}<div class="m-alert {{ message.tags }}">{{ message }}</div>{% endfor %}</div>{% endif %}
+        {% if site_settings and site_settings.business_name == 'Your Studio' %}<div class="m-demo-banner"><b>DEMO / WHITE-LABEL MODE</b><span>This starter identity is not a real business brand. Open <a href="{% url 'management:customize_website' %}">Customize Website</a> to replace the name, logo, colors, contact details, booking rules, invoice/contract identity and more.</span></div>{% endif %}
+        <main class="m-content">{% block content %}{% endblock %}</main>
+    </section>
+</div>
+<script src="{% static 'js/management.js' %}" defer></script>
+</body>
+</html>

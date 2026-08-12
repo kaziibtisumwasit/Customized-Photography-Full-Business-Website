@@ -1,0 +1,190 @@
+Wedding-Studio-White-Label-Django/
+├── .github/
+│   └── workflows/
+│       └── ci.yml
+├── apps/
+│   ├── accounts/
+│   │   ├── migrations/
+│   │   ├── __init__.py
+│   │   ├── admin.py
+│   │   ├── apps.py
+│   │   ├── forms.py
+│   │   ├── models.py
+│   │   ├── urls.py
+│   │   └── views.py
+│   ├── bookings/
+│   │   ├── management/
+│   │   ├── migrations/
+│   │   ├── __init__.py
+│   │   ├── admin.py
+│   │   ├── apps.py
+│   │   ├── forms.py
+│   │   ├── models.py
+│   │   ├── services.py
+│   │   ├── tests.py
+│   │   ├── urls.py
+│   │   └── views.py
+│   ├── contracts/
+│   │   ├── migrations/
+│   │   ├── __init__.py
+│   │   ├── admin.py
+│   │   ├── apps.py
+│   │   ├── forms.py
+│   │   ├── models.py
+│   │   ├── services.py
+│   │   ├── tests.py
+│   │   ├── urls.py
+│   │   └── views.py
+│   ├── core/
+│   │   ├── management/
+│   │   ├── migrations/
+│   │   ├── __init__.py
+│   │   ├── admin.py
+│   │   ├── apps.py
+│   │   ├── context_processors.py
+│   │   ├── forms.py
+│   │   ├── models.py
+│   │   ├── sitemaps.py
+│   │   ├── tests.py
+│   │   ├── urls.py
+│   │   └── views.py
+│   ├── management/
+│   │   ├── migrations/
+│   │   ├── __init__.py
+│   │   ├── apps.py
+│   │   ├── forms.py
+│   │   ├── tests.py
+│   │   ├── urls.py
+│   │   └── views.py
+│   ├── packages/
+│   │   ├── migrations/
+│   │   ├── __init__.py
+│   │   ├── admin.py
+│   │   ├── apps.py
+│   │   ├── models.py
+│   │   ├── urls.py
+│   │   └── views.py
+│   ├── portfolio/
+│   │   ├── migrations/
+│   │   ├── __init__.py
+│   │   ├── admin.py
+│   │   ├── apps.py
+│   │   ├── models.py
+│   │   ├── urls.py
+│   │   └── views.py
+│   └── __init__.py
+├── docs/
+│   ├── ARCHITECTURE.md
+│   ├── Contract-Reference.docx
+│   ├── Contract-Reference.pdf
+│   ├── FEATURE_MATRIX.md
+│   ├── LAUNCH_CHECKLIST.md
+│   └── NO_CODE_CUSTOMIZATION.md
+├── studio_platform/
+│   ├── __init__.py
+│   ├── asgi.py
+│   ├── settings.py
+│   ├── urls.py
+│   └── wsgi.py
+├── scripts/
+│   └── setup_local.sh
+├── static/
+│   ├── css/
+│   │   ├── management.css
+│   │   └── site.css
+│   ├── images/
+│   │   └── demo-studio-logo.png
+│   └── js/
+│       ├── management.js
+│       └── site.js
+├── templates/
+│   ├── accounts/
+│   │   ├── dashboard.html
+│   │   ├── login.html
+│   │   └── register.html
+│   ├── admin/
+│   │   ├── bookings/
+│   │   └── base_site.html
+│   ├── bookings/
+│   │   ├── availability.html
+│   │   ├── payment.html
+│   │   ├── start.html
+│   │   ├── status.html
+│   │   └── submitted.html
+│   ├── contracts/
+│   │   ├── detail.html
+│   │   └── invoice_detail.html
+│   ├── core/
+│   │   ├── about.html
+│   │   ├── contact.html
+│   │   ├── faq.html
+│   │   ├── home.html
+│   │   ├── page_blocks.html
+│   │   ├── privacy.html
+│   │   ├── service_detail.html
+│   │   ├── services.html
+│   │   └── terms.html
+│   ├── management/
+│   │   ├── _customizer_field.html
+│   │   ├── addons.html
+│   │   ├── base.html
+│   │   ├── booking_detail.html
+│   │   ├── bookings.html
+│   │   ├── calendar.html
+│   │   ├── categories.html
+│   │   ├── client_detail.html
+│   │   ├── clients.html
+│   │   ├── contract_detail.html
+│   │   ├── contracts.html
+│   │   ├── crew.html
+│   │   ├── customize_website.html
+│   │   ├── dashboard.html
+│   │   ├── faqs.html
+│   │   ├── form_page.html
+│   │   ├── inquiries.html
+│   │   ├── inquiry_detail.html
+│   │   ├── invoice_detail.html
+│   │   ├── invoices.html
+│   │   ├── navigation_links.html
+│   │   ├── package_features.html
+│   │   ├── packages.html
+│   │   ├── page_blocks.html
+│   │   ├── payment_detail.html
+│   │   ├── payment_methods.html
+│   │   ├── payments.html
+│   │   ├── portfolio.html
+│   │   ├── portfolio_images.html
+│   │   ├── resources.html
+│   │   ├── services.html
+│   │   ├── site_pages.html
+│   │   ├── social_links.html
+│   │   ├── stories.html
+│   │   └── testimonials.html
+│   ├── packages/
+│   │   ├── detail.html
+│   │   └── list.html
+│   ├── partials/
+│   │   └── form.html
+│   ├── portfolio/
+│   │   ├── detail.html
+│   │   ├── films.html
+│   │   ├── list.html
+│   │   ├── stories.html
+│   │   └── story_detail.html
+│   ├── 404.html
+│   ├── 500.html
+│   └── base.html
+├── .env.example
+├── .gitignore
+├── BUILD_REPORT.md
+├── Dockerfile
+├── INSTALL_AND_RUN_MAC.command
+├── Makefile
+├── manage.py
+├── PREVIEW.html
+├── Procfile
+├── PROJECT_STRUCTURE.txt
+├── README.md
+├── render.yaml
+├── requirements.txt
+└── RUN_LOCAL_MAC.command
