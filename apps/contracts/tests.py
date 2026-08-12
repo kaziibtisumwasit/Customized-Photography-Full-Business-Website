@@ -91,6 +91,8 @@ class DocumentTests(TestCase):
             invoice_no=f'INV{issue_date:%Y%m%d}-1',
             booking=first,
             issue_date=issue_date,
+            package_name_snapshot='Keepsake',
+            subtotal=7999,
             total=7999,
             due=7999,
         )
